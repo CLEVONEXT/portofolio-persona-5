@@ -25,7 +25,7 @@
       artist: "Yasuha",
       src: "assetporto/music/flyday.mp3",
     },
-    { title: "アイドル", artist: "YOASOBI", src: "assetporto/music/idol.mp3" },
+    { title: "アイドル", artist: "YOASOBI", src: "assetporto/music/Idol.mp3" },
     { title: "廻廻奇譚", artist: "Eve", src: "assetporto/music/kaikitan.mp3" },
     {
       title: "Phantom",
@@ -248,15 +248,18 @@
 
   /* ---------- sumber audio: <audio> (mp3) dengan cadangan synth ---------- */
   const media = new Audio();
-  media.preload = "auto"; // mulai mengunduh begitu halaman terbuka
+  media.preload = "metadata"; // Hanya unduh metadata awal, cegah pemborosan unduhan 32.5 MB di awal
   const synth = makeSynth();
   let useSynth = false, want = false, curTrack = st.idx, volState = 0, mutedState = !!st.muted;
+  let caseFallbackAttempted = false; // Penanda percobaan smart case-fallback saat error 404
   const audio = new EventTarget();
   const backend = () => (useSynth ? synth : media);
-  ["timeupdate", "loadedmetadata", "play", "pause", "ended"].forEach((t) => {
+
+  ["timeupdate", "loadedmetadata", "play", "pause", "ended", "waiting", "loadstart", "canplay", "playing"].forEach((t) => {
     media.addEventListener(t, () => !useSynth && audio.dispatchEvent(new Event(t)));
     synth.addEventListener(t, () => useSynth && audio.dispatchEvent(new Event(t)));
   });
+
   function takeOverWithSynth() {
     if (useSynth) return;
     useSynth = true;
@@ -268,13 +271,72 @@
     audio.dispatchEvent(new Event("loadedmetadata"));
     if (want) synth.play().catch(() => {});
   }
-  media.addEventListener("error", takeOverWithSynth);
+
+  /* Mekanisme Smart Case-Fallback untuk mengatasi masalah case-sensitive hosting Linux */
+  function getAltCaseUrl(urlStr) {
+    if (!urlStr) return null;
+    try {
+      const url = new URL(urlStr, window.location.href);
+      const pathname = url.pathname;
+      const slashIdx = pathname.lastIndexOf("/");
+      if (slashIdx === -1) return null;
+      const filename = pathname.substring(slashIdx + 1);
+      if (!filename) return null;
+
+      const firstChar = filename.charAt(0);
+      const isUpper = firstChar === firstChar.toUpperCase();
+      const toggledChar = isUpper ? firstChar.toLowerCase() : firstChar.toUpperCase();
+      if (toggledChar === firstChar) return null;
+
+      const altFilename = toggledChar + filename.slice(1);
+      url.pathname = pathname.substring(0, slashIdx + 1) + altFilename;
+      return url.href;
+    } catch (e) {
+      const slashIdx = urlStr.lastIndexOf("/");
+      if (slashIdx === -1) return null;
+      const filename = urlStr.substring(slashIdx + 1);
+      const firstChar = filename.charAt(0);
+      const isUpper = firstChar === firstChar.toUpperCase();
+      const toggledChar = isUpper ? firstChar.toLowerCase() : firstChar.toUpperCase();
+      if (toggledChar === firstChar) return null;
+      return urlStr.substring(0, slashIdx + 1) + toggledChar + filename.slice(1);
+    }
+  }
+
+  function handleMediaError() {
+    if (useSynth) return;
+    // Abaikan jika error terjadi akibat pembersihan buffer / cancel media saat ganti lagu
+    if (!media.src || media.src === "" || media.src === window.location.href) return;
+
+    if (!caseFallbackAttempted) {
+      const currentSrc = media.currentSrc || media.src;
+      const altSrc = getAltCaseUrl(currentSrc);
+      if (altSrc && altSrc !== currentSrc) {
+        caseFallbackAttempted = true;
+        console.warn(`[P5 Music] Gagal memuat audio (${currentSrc}). Mencoba Smart Case-Fallback: ${altSrc}`);
+        media.src = altSrc;
+        media.load();
+        if (want) {
+          const p = media.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+        return;
+      }
+    }
+
+    console.warn("[P5 Music] File audio gagal dimuat, beralih ke backing synth cadangan.");
+    takeOverWithSynth();
+  }
+
+  media.addEventListener("error", handleMediaError);
+
   Object.defineProperties(audio, {
     paused: { get: () => backend().paused },
     duration: { get: () => backend().duration },
     currentTime: { get: () => backend().currentTime, set: (v) => { backend().currentTime = v; } },
     volume: { get: () => volState, set: (v) => { volState = v; media.volume = v; synth.volume = v; } },
     muted: { get: () => mutedState, set: (v) => { mutedState = !!v; media.muted = !!v; synth.muted = !!v; } },
+    preload: { get: () => media.preload, set: (v) => { media.preload = v; } },
     src: {
       set: (v) => {
         useSynth = false;
@@ -293,6 +355,20 @@
     if (!p || !p.catch) return p;
     return p.catch((err) => {
       if ((err && err.name === "NotSupportedError") || media.error) {
+        if (!caseFallbackAttempted) {
+          const currentSrc = media.currentSrc || media.src;
+          const altSrc = getAltCaseUrl(currentSrc);
+          if (altSrc && altSrc !== currentSrc) {
+            caseFallbackAttempted = true;
+            console.warn(`[P5 Music] Playback error (${currentSrc}). Mencoba Smart Case-Fallback: ${altSrc}`);
+            media.src = altSrc;
+            media.load();
+            return media.play().catch(() => {
+              takeOverWithSynth();
+              return synth.play();
+            });
+          }
+        }
         takeOverWithSynth();
         return synth.play();
       }
@@ -367,7 +443,7 @@
             </div>
             <div class="pm-times">
               <span class="pm-t-cur">0:00</span>
-              <span class="pm-hint"><span class="pm-hint-mouse">SCROLL MOUSE ↕ CHANGE SONG</span><span class="pm-hint-touch">TAP PREV / NEXT</span></span>
+              <span class="pm-hint"><span class="pm-buffering" style="display:none;color:var(--pm-yellow);font-weight:700;letter-spacing:0.12em;">BUFFERING...</span><span class="pm-hint-text"><span class="pm-hint-mouse">SCROLL MOUSE ↕ CHANGE SONG</span><span class="pm-hint-touch">TAP PREV / NEXT</span></span></span>
               <span class="pm-t-dur">--:--</span>
             </div>
           </div>
@@ -403,6 +479,8 @@
     thumb: $(".pm-bar-thumb"),
     tCur: $(".pm-t-cur"),
     tDur: $(".pm-t-dur"),
+    buffering: $(".pm-buffering"),
+    hintText: $(".pm-hint-text"),
   };
 
   const n = PLAYLIST.length;
@@ -451,6 +529,21 @@
     el.tDur.textContent = fmt(d);
     el.bar.setAttribute("aria-valuenow", String(Math.round(r * 100)));
     el.bar.setAttribute("aria-valuetext", fmt(c) + " dari " + fmt(d));
+  }
+
+  /* Indikator visual status buffering */
+  function setBuffering(isBuffering) {
+    if (el.buffering && el.hintText) {
+      if (isBuffering && st.playing && !useSynth) {
+        el.buffering.style.display = "inline";
+        el.hintText.style.display = "none";
+        root.classList.add("is-buffering");
+      } else {
+        el.buffering.style.display = "none";
+        el.hintText.style.display = "";
+        root.classList.remove("is-buffering");
+      }
+    }
   }
 
   /* ---------- volume fade ---------- */
@@ -563,12 +656,26 @@
   function pause() {
     st.playing = false;
     audio.pause();
+    setBuffering(false);
     renderState();
     save();
   }
 
-  function load(idx, startAt) {
+  /* Pembatalan request audio sebelumnya & pengosongan buffer sementara */
+  function cancelMediaRequest() {
+    want = false;
+    try {
+      media.pause();
+    } catch (e) {}
+    media.removeAttribute("src");
+    media.load();
+    setBuffering(false);
+  }
+
+  /* Pemuatan lagu ke audio engine */
+  function commitLoad(idx, startAt, fade) {
     st.idx = wrap(idx);
+    caseFallbackAttempted = false;
     audio.setTrack(st.idx);
     audio.src = PLAYLIST[st.idx].src;
     audio.load();
@@ -580,22 +687,40 @@
       };
       audio.addEventListener("loadedmetadata", seek, { once: true });
     }
-    renderTracks();
     renderProgress();
+    if (st.playing) {
+      play(!!fade);
+    } else {
+      save();
+    }
   }
 
   let animTimer = null;
+  let loadDebounceTimer = null;
+
   function go(dir, auto) {
     if (n < 2) return;
     if (!auto) st.picked = true; // dipilih pengguna -> tidak lagi kembali ke lagu default
-    load(st.idx + dir, 0);
+
+    // Perbarui index & langsung render visual kartu agar animasi slide tetap instan 60fps
+    st.idx = wrap(st.idx + dir);
     st.t = 0;
+    renderTracks();
+    renderProgress();
+
     root.dataset.slide = dir > 0 ? "next" : "prev";
     clearTimeout(animTimer);
     animTimer = setTimeout(() => delete root.dataset.slide, 300);
     if (!auto && sfx()) sfx().hover();
-    if (st.playing) play(false);
-    else save();
+
+    // Batalkan request audio lagu sebelumnya & bersihkan buffer
+    cancelMediaRequest();
+
+    // Debounce 120ms pemuatan audio lagu baru agar tidak menumpuk download MP3 saat scrolling/klik cepat
+    clearTimeout(loadDebounceTimer);
+    loadDebounceTimer = setTimeout(() => {
+      commitLoad(st.idx, 0, false);
+    }, 120);
   }
 
   /* ---------- event audio ---------- */
@@ -611,9 +736,18 @@
   audio.addEventListener("pause", renderState);
   audio.addEventListener("ended", () => (n > 1 ? go(1, true) : (audio.currentTime = 0, play(false))));
   audio.addEventListener("synth", () => {
+    setBuffering(false);
     const a = el.now.querySelector(".pm-artist");
     a.textContent = PLAYLIST[st.idx].artist.trim() + " · BACKING SYNTH";
   });
+
+  /* Event listener buffering */
+  audio.addEventListener("waiting", () => setBuffering(true));
+  audio.addEventListener("loadstart", () => {
+    if (st.playing && !useSynth) setBuffering(true);
+  });
+  audio.addEventListener("canplay", () => setBuffering(false));
+  audio.addEventListener("playing", () => setBuffering(false));
 
   /* ---------- kontrol UI ---------- */
   function setOpen(open, quiet) {
@@ -629,7 +763,16 @@
     el.launcher.focus({ preventScroll: true });
   });
 
-  el.play.addEventListener("click", () => (audio.paused ? play(true) : pause()));
+  el.play.addEventListener("click", () => {
+    if (loadDebounceTimer) {
+      clearTimeout(loadDebounceTimer);
+      loadDebounceTimer = null;
+      commitLoad(st.idx, 0, false);
+      return;
+    }
+    audio.paused ? play(true) : pause();
+  });
+
   el.audioBtn.addEventListener("click", () => {
     st.muted = !st.muted;
     audio.muted = st.muted;
@@ -648,7 +791,7 @@
     (e) => {
       e.preventDefault();
       const now = performance.now();
-      if (Math.abs(e.deltaY) < 6 || now - wheelLock < 280) return;
+      if (Math.abs(e.deltaY) < 6 || now - wheelLock < 160) return;
       wheelLock = now;
       go(e.deltaY > 0 ? 1 : -1);
     },
@@ -721,12 +864,12 @@
     const dt = (Date.now() - st.ts) / 1000;
     if (dt >= 0 && dt < 8) startAt += dt;
   }
-  load(st.idx, startAt);
+  commitLoad(st.idx, startAt, isNewSession);
+  renderTracks();
   renderState();
   if (st.open) {
     root.dataset.instant = "true"; // panel langsung tampil tanpa animasi buka
     setOpen(true, true);
     setTimeout(() => delete root.dataset.instant, 500);
   }
-  if (st.playing) play(isNewSession); // fade-in hanya saat website pertama dibuka
 })();

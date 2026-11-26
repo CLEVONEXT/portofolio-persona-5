@@ -174,7 +174,7 @@ function certCardTemplate(item) {
         <span class="card-stamp-mini">VERIFIED</span>
       </div>
       <div class="card-img-wrap">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
       </div>
       <div class="card-body">
         <div class="card-title">${escapeHtml(item.title)}</div>
@@ -192,7 +192,7 @@ function projectCardTemplate(item) {
         <span class="card-stamp-mini">CLEARED</span>
       </div>
       <div class="card-img-wrap">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
       </div>
       <div class="card-body">
         <div class="card-title">${escapeHtml(item.title)}</div>
@@ -1070,6 +1070,7 @@ function initModals() {
     const targetImg = e.target.closest(".card-img-wrap img");
     if (targetImg && imgModal && modalImg) {
       imgModal.style.display = "flex";
+      modalImg.decoding = "async";
       modalImg.src = targetImg.src;
     }
   });
