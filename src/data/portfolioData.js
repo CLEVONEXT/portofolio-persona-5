@@ -2,6 +2,8 @@
  * Noval Joeliawan Portfolio — Persona 5 Data Store
  */
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 export const PROJECTS = [
   {
     id: "proyek-1",
@@ -10,7 +12,7 @@ export const PROJECTS = [
     description:
       "Game interaktif berbasis web menggunakan HTML, CSS, dan JavaScript. Pemain harus menghindari bom yang terus bermunculan di layar permainan.",
     tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assetporto/bomskuy.png",
+    image: `${BASE}/assetporto/bomskuy.png`,
     demoUrl: "#",
     repoUrl: "https://github.com/Noval-Joeliawan",
   },
@@ -21,7 +23,7 @@ export const PROJECTS = [
     description:
       "Aplikasi kalkulasi untuk membagi tagihan pembayaran secara akurat, cepat, dan adil antara beberapa orang.",
     tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assetporto/split.png",
+    image: `${BASE}/assetporto/split.png`,
     demoUrl: "#",
     repoUrl: "https://github.com/Noval-Joeliawan",
   },
@@ -32,7 +34,7 @@ export const PROJECTS = [
     description:
       "Game susun balok klasik Tetris berbasis web dengan logika collision detection, skoring real-time, dan manipulasi grid.",
     tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assetporto/Tetris.png",
+    image: `${BASE}/assetporto/Tetris.png`,
     demoUrl: "#",
     repoUrl: "https://github.com/Noval-Joeliawan",
   },
@@ -44,84 +46,84 @@ export const CERTIFICATES = [
     category: "sertifikat",
     title: "Sertifikat Fiksi",
     description: "Juara 3 Tingkat Kabupaten Cabang Ajang Rencana Usaha Teknologi Digital",
-    image: "/sertifikat/Sertifikat Fiksi.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Fiksi.jpg`,
   },
   {
     id: "seed-2",
     category: "sertifikat",
     title: "Sertifikat Gamelab",
     description: "Game Edukasi Construct",
-    image: "/sertifikat/Sertifikat Gamelab.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Gamelab.jpg`,
   },
   {
     id: "seed-12",
     category: "sertifikat",
     title: "Sertifikat Mmo",
     description: "HTML Fundamentals",
-    image: "/sertifikat/Sertifikat Mmo.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Mmo.jpg`,
   },
   {
     id: "seed-3",
     category: "sertifikat",
     title: "Sertifikat Sololearn",
     description: "Introduction to HTML",
-    image: "/sertifikat/Sertifikat Sololearn 1.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Sololearn 1.jpg`,
   },
   {
     id: "seed-4",
     category: "sertifikat",
     title: "Sertifikat Sololearn",
     description: "Introduction to CSS",
-    image: "/sertifikat/Sertifikat Sololearn 2.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Sololearn 2.jpg`,
   },
   {
     id: "seed-5",
     category: "sertifikat",
     title: "Sertifikat Sololearn",
     description: "Introduction to JavaScript",
-    image: "/sertifikat/Sertifikat Sololearn 3.jpg",
+    image: `${BASE}/sertifikat/Sertifikat Sololearn 3.jpg`,
   },
   {
     id: "seed-6",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Belajar Dasar Pemrograman Web",
-    image: "/sertifikat/sertifikat dicoding 1.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 1.jpg`,
   },
   {
     id: "seed-7",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Belajar Dasar AI",
-    image: "/sertifikat/sertifikat dicoding 2.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 2.jpg`,
   },
   {
     id: "seed-8",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Financial Literacy",
-    image: "/sertifikat/sertifikat dicoding 3.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 3.jpg`,
   },
   {
     id: "seed-9",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Belajar Dasar Pengembangan Diri",
-    image: "/sertifikat/sertifikat dicoding 4.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 4.jpg`,
   },
   {
     id: "seed-10",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Belajar Dasar Pemrograman JavaScript",
-    image: "/sertifikat/sertifikat dicoding 5.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 5.jpg`,
   },
   {
     id: "seed-11",
     category: "sertifikat",
     title: "Sertifikat Dicoding",
     description: "Belajar Membuat Frontend Web untuk Pemula",
-    image: "/sertifikat/sertifikat dicoding 6.jpg",
+    image: `${BASE}/sertifikat/sertifikat dicoding 6.jpg`,
   },
 ];
 
@@ -214,26 +216,26 @@ export const PLAYLIST = [
   {
     title: "Color Your Night",
     artist: "Lotus Juice, Azumi Takahashi",
-    src: "/assetporto/music/cyn.mp3",
+    src: `${BASE}/assetporto/music/cyn.mp3`,
   },
   {
     title: "Fly-Day Chinatown",
     artist: "Yasuha",
-    src: "/assetporto/music/flyday.mp3",
+    src: `${BASE}/assetporto/music/flyday.mp3`,
   },
   {
     title: "アイドル",
     artist: "YOASOBI",
-    src: "/assetporto/music/Idol.mp3",
+    src: `${BASE}/assetporto/music/Idol.mp3`,
   },
   {
     title: "廻廻奇譚",
     artist: "Eve",
-    src: "/assetporto/music/kaikitan.mp3",
+    src: `${BASE}/assetporto/music/kaikitan.mp3`,
   },
   {
     title: "Phantom",
     artist: " Shoji Meguro ",
-    src: "/assetporto/music/phantom.mp3",
+    src: `${BASE}/assetporto/music/phantom.mp3`,
   },
 ];

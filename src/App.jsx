@@ -32,8 +32,12 @@ const VALID_VIEWS = [
 ];
 
 function getInitialView() {
-  const path = window.location.pathname.replace(/^\//, "").toLowerCase();
-  return VALID_VIEWS.includes(path) ? path : "home";
+  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+  if (VALID_VIEWS.includes(hash)) return hash;
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  const lastSegment = segments[segments.length - 1]?.toLowerCase();
+  if (VALID_VIEWS.includes(lastSegment)) return lastSegment;
+  return "home";
 }
 
 function MainApp() {
@@ -107,7 +111,8 @@ function MainApp() {
 
       if (calm || !overlay) {
         if (!isPop) {
-          const url = target === "home" ? "/" : `/${target}`;
+          const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+          const url = target === "home" ? (base ? `${base}/` : "/") : `${base}/${target}`;
           window.history.pushState({ view: target }, "", url);
         }
         setActiveView(target);
@@ -142,7 +147,8 @@ function MainApp() {
       // 3. Screen is completely covered after 450ms
       setTimeout(() => {
         if (!isPop) {
-          const url = target === "home" ? "/" : `/${target}`;
+          const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+          const url = target === "home" ? (base ? `${base}/` : "/") : `${base}/${target}`;
           window.history.pushState({ view: target }, "", url);
         }
         setActiveView(target);
@@ -176,8 +182,10 @@ function MainApp() {
   useEffect(() => {
     function onPopState(e) {
       const stateView = e.state?.view;
-      const pathname = window.location.pathname.replace(/^\//, "").toLowerCase();
-      const target = stateView || pathname || "home";
+      const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+      const segments = window.location.pathname.split("/").filter(Boolean);
+      const lastSegment = segments[segments.length - 1]?.toLowerCase();
+      const target = stateView || hash || (VALID_VIEWS.includes(lastSegment) ? lastSegment : "home");
       navigateTo(target, null, true);
     }
     window.addEventListener("popstate", onPopState);
@@ -232,7 +240,7 @@ function MainApp() {
             <div className="p5-bg-stripes" />
             <div
               className="p5-bg-shards"
-              style={{ backgroundImage: 'url("/assetporto/shards.svg")' }}
+              style={{ backgroundImage: `url("${import.meta.env.BASE_URL}assetporto/shards.svg")` }}
             />
             <div className="p5-halftone-bg" />
           </div>

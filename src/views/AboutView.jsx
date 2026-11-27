@@ -95,7 +95,7 @@ export default function AboutView({ navigateTo }) {
           <div className="jrpg-dialog" id="jrpgDialog" data-aos="fade-up">
             <div className="jrpg-portrait" aria-hidden="true">
               <span className="jrpg-frame"></span>
-              <img src="/assetporto/noval-cutout.webp" alt="Noval" />
+              <img src={`${import.meta.env.BASE_URL}assetporto/noval-cutout.webp`} alt="Noval" />
             </div>
             <div className="jrpg-name">NOVAL // PHANTOM DEV</div>
             <div

@@ -137,7 +137,7 @@ export default function HomeView({ navigateTo }) {
 
         <img
           className="portrait"
-          src="/assetporto/noval-cutout.webp"
+          src={`${import.meta.env.BASE_URL}assetporto/noval-cutout.webp`}
           alt="Noval Joeliawan"
           width="913"
           height="950"
