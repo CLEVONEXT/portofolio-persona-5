@@ -130,7 +130,7 @@ export default function HomeView({ navigateTo }) {
       <section className="right">
         <div className="right-edge" aria-hidden="true"></div>
         <div className="right-bg" aria-hidden="true">
-          <div className="shards"></div>
+          <div className="shards" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}assetporto/shards.svg")` }}></div>
         </div>
 
         <div className="tag tag-top-right">NOVAL <span>·</span> WEB DEVELOPER</div>

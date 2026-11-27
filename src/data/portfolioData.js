@@ -226,7 +226,7 @@ export const PLAYLIST = [
   {
     title: "アイドル",
     artist: "YOASOBI",
-    src: `${BASE}/assetporto/music/Idol.mp3`,
+    src: `${BASE}/assetporto/music/idol.mp3`,
   },
   {
     title: "廻廻奇譚",
