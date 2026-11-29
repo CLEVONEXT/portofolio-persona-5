@@ -98,13 +98,13 @@ where not exists (select 1 from public.skills);
 -- ---------- MUSIC ----------
 insert into public.music (title, artist, src, sort_order)
 select * from (values
-  ('Fantasy', '', '/assetporto/music/Fantasy.mp3', 1),
-  ('Color Your Night', 'Lotus Juice, Azumi Takahashi', '/assetporto/music/cyn.mp3', 2),
-  ('Fly-Day Chinatown', 'Yasuha', '/assetporto/music/flyday.mp3', 3),
-  ('アイドル', 'YOASOBI', '/assetporto/music/idol.mp3', 4),
-  ('廻廻奇譚', 'Eve', '/assetporto/music/kaikitan.mp3', 5),
-  ('Phantom', 'Shoji Meguro', '/assetporto/music/phantom.mp3', 6),
-  ('Walk', 'Pantera', '/assetporto/music/Pantera - Walk.mp3', 7),
-  ('Sonne', 'Rammstein', '/assetporto/music/Sonne.mp3', 8)
+  ('Color Your Night', 'Lotus Juice, Azumi Takahashi', '/assetporto/music/cyn.mp3', 1),
+  ('Fly-Day Chinatown', 'Yasuha', '/assetporto/music/flyday.mp3', 2),
+  ('アイドル', 'YOASOBI', '/assetporto/music/idol.mp3', 3),
+  ('廻廻奇譚', 'Eve', '/assetporto/music/kaikitan.mp3', 4),
+  ('Phantom', 'Shoji Meguro', '/assetporto/music/phantom.mp3', 5),
+  ('Walk', 'Pantera', '/assetporto/music/Pantera - Walk.mp3', 6),
+  ('Sonne', 'Rammstein', '/assetporto/music/Sonne.mp3', 7),
+  ('Fantasy', '', '/assetporto/music/Fantasy.mp3', 8)
 ) as v(title, artist, src, sort_order)
 where not exists (select 1 from public.music);

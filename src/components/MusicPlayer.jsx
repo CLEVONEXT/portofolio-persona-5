@@ -206,6 +206,12 @@ export default function MusicPlayer() {
   const [usingSynth, setUsingSynth] = useState(false);
   const [slideDirection, setSlideDirection] = useState("");
 
+  const playlistRef = useRef(PLAYLIST);
+  playlistRef.current = PLAYLIST;
+  const trackIndexRef = useRef(trackIndex);
+  trackIndexRef.current = trackIndex;
+  const changeTrackRef = useRef(null);
+
   const mediaRef = useRef(null);
   const synthRef = useRef(null);
   const caseFallbackAttemptedRef = useRef(false);
@@ -265,7 +271,7 @@ export default function MusicPlayer() {
       setIsPlaying(false);
     };
     const onEnded = () => {
-      changeTrack(1, true);
+      changeTrackRef.current?.(1, true);
     };
 
     const onError = () => {
@@ -289,7 +295,7 @@ export default function MusicPlayer() {
       setUsingSynth(true);
       media.pause();
       if (synthRef.current) {
-        synthRef.current.track(initialIndex);
+        synthRef.current.track(trackIndexRef.current);
         synthRef.current.play().catch(() => {});
       }
     };
@@ -393,9 +399,10 @@ export default function MusicPlayer() {
     setUsingSynth(false);
     caseFallbackAttemptedRef.current = false;
     const media = mediaRef.current;
-    if (!media) return;
+    const track = playlistRef.current[idx];
+    if (!media || !track) return;
 
-    media.src = PLAYLIST[idx].src;
+    media.src = track.src;
     media.load();
 
     if (startAt > 0) {
@@ -449,6 +456,7 @@ export default function MusicPlayer() {
     },
     [trackIndex, isPlaying, playHover, cancelMediaRequest, commitLoad]
   );
+  changeTrackRef.current = changeTrack;
 
   // Mouse wheel over panel
   const handleWheel = (e) => {
