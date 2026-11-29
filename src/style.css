@@ -1356,6 +1356,28 @@ body.subpage-body::after {
     --hud-h: 42px;
   }
 
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+  }
+
+  .p5-app-root.is-subpage,
+  .subpage-view-container {
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .subpage-content-wrap {
+    min-height: calc(100dvh - 84px);
+  }
+
+  .section-container {
+    width: 100%;
+  }
+
   body.subpage-body::after {
     width: calc(100vw + 70px);
     opacity: 0.22;
@@ -1558,6 +1580,36 @@ body.subpage-body::after {
   /* ruang sempit: sembunyikan label brand & hint keyboard selain ESC */
   .tag-brand {
     display: none;
+  }
+  .subpage-content-wrap {
+    padding-top: 74px;
+    padding-bottom: calc(var(--hud-h) + 36px);
+  }
+  .section-header {
+    margin-bottom: 16px;
+  }
+  .section-title {
+    max-width: 100%;
+  }
+  .calling-card-box {
+    margin-top: 4px;
+  }
+  .calling-card-msg {
+    padding: 18px 16px 8px;
+  }
+  .contact-icons-row {
+    gap: 12px 10px;
+    padding: 16px 12px 4px;
+  }
+  .p5-icon-button {
+    width: calc(50% - 8px);
+    min-width: 0;
+  }
+  .footer-sign {
+    margin-top: 28px;
+  }
+  .footer-note {
+    line-height: 1.5;
   }
   .p5-hud-bottom-bar .hints > span:not(:nth-last-child(2)) {
     display: none; /* sisakan ESC BACK + tombol SFX */

@@ -463,12 +463,21 @@ a {
     --menu-size: clamp(26px, 8vw, 40px);
     --name-size: clamp(24px, 8vw, 40px);
   }
+  .p5-app-root.is-home {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
   html,
   body {
     overflow-x: hidden;
   }
   body {
-    overflow-y: auto;
+    overflow-y: auto !important;
+  }
+  html {
+    height: auto;
+    min-height: 100%;
   }
   .stage {
     flex-direction: column-reverse;
@@ -479,6 +488,7 @@ a {
   :root { --cut: 0px; }
   .left {
     flex: none;
+    min-height: calc(100dvh - min(62vw, 420px));
     clip-path: none;
   }
   .left-inner {
@@ -506,8 +516,10 @@ a {
   .portrait {
     right: 50%;
     translate: 50% 0;
-    height: 80%;
-    bottom: 7%;
+    height: 88%;
+    bottom: 3%;
+    max-width: 78%;
+    object-position: center bottom;
   }
   .stage .tag-school {
     bottom: 24px;

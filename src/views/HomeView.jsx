@@ -10,7 +10,7 @@ const MENU_ITEMS = [
   { label: "CERTIFICATES", view: "certificates" },
   { label: "TIMELINE", view: "timeline" },
   { label: "GALLERY", view: "gallery" },
-  { label: "CONTACT", view: "contact" },
+  { label: "SOCIAL MEDIA", view: "contact" },
 ];
 
 function pad(n) {

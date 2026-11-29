@@ -46,9 +46,9 @@ export default function ContactView({ navigateTo }) {
           <div className="section-header" data-aos="fade-right">
             <div className="section-tag-badge">TRANSMISSION #06</div>
             <h1 className="section-title">
-              <RansomText text="CONTACT" className="ransom-target" seed={120} />
+              <RansomText text="SOCIAL MEDIA" className="ransom-target" seed={120} />
             </h1>
-            <div className="section-tape">SEND CALLING CARD</div>
+            <div className="section-tape">FIND ME ONLINE</div>
           </div>
 
           <div className="calling-card-box p5-box" data-aos="fade">
@@ -59,8 +59,7 @@ export default function ContactView({ navigateTo }) {
             </div>
 
             <p className="calling-card-msg">
-              Tertarik untuk berkolaborasi, memberikan tantangan proyek, atau ingin berdiskusi
-              seputar web development? Kirimkan pesan melalui kanal di bawah ini!
+              pawpaw
             </p>
 
             <div className="contact-icons-row">
