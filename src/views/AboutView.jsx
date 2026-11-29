@@ -1,10 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import RansomText from "../components/RansomText";
-import { JRPG_DIALOGUES } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useSound } from "../context/SoundContext";
+
+const FALLBACK_DIALOGUES = ["Selamat datang di portofolio saya."];
 
 export default function AboutView({ navigateTo }) {
   const { playHover, playBlip, playConfirm } = useSound();
+  const { profile } = usePortfolio();
+  const dialogues =
+    profile?.dialogues && profile.dialogues.length ? profile.dialogues : FALLBACK_DIALOGUES;
+  const JRPG_DIALOGUES = dialogues;
   const [lineIndex, setLineIndex] = useState(0);
   const [charPos, setCharPos] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
@@ -12,14 +18,26 @@ export default function AboutView({ navigateTo }) {
   const timerRef = useRef(null);
   const countRef = useRef(0);
 
-  const currentLine = JRPG_DIALOGUES[lineIndex];
+  // reset kalau dialog dari database berubah jumlahnya
+  useEffect(() => {
+    if (lineIndex >= dialogues.length) {
+      setLineIndex(0);
+      setCharPos(0);
+      setIsTyping(true);
+    }
+  }, [dialogues.length, lineIndex]);
+
+  const currentLine = JRPG_DIALOGUES[lineIndex] ?? JRPG_DIALOGUES[0] ?? "";
 
   useEffect(() => {
+    // Jangan mulai mengetik sebelum teks benar-benar ada (data masih dimuat)
+    if (!currentLine) return undefined;
+
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (calm) {
       setCharPos(currentLine.length);
       setIsTyping(false);
-      return;
+      return undefined;
     }
 
     setCharPos(0);
@@ -63,7 +81,7 @@ export default function AboutView({ navigateTo }) {
       <header className="p5-subpage-header">
         <div className="subpage-header-container">
           <div className="header-left">
-            <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+            <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
             <button
               type="button"
               className="p5-back-button"
@@ -76,7 +94,7 @@ export default function AboutView({ navigateTo }) {
               <kbd className="esc-badge">[ESC] BACK</kbd>
             </button>
           </div>
-          <div className="tag tag-role">NOVAL <span>·</span> WEB DEVELOPER</div>
+          <div className="tag tag-role">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
         </div>
       </header>
 
@@ -95,9 +113,9 @@ export default function AboutView({ navigateTo }) {
           <div className="jrpg-dialog" id="jrpgDialog" data-aos="fade-up">
             <div className="jrpg-portrait" aria-hidden="true">
               <span className="jrpg-frame"></span>
-              <img src={`${import.meta.env.BASE_URL}assetporto/noval-cutout.webp`} alt="Noval" />
+              <img src={profile.cutout} alt="M. Arsyil Afif M." />
             </div>
-            <div className="jrpg-name">NOVAL // PHANTOM DEV</div>
+            <div className="jrpg-name">ARSYIL // CLEVONEXT DEV</div>
             <div
               className={`jrpg-box ${!isTyping ? "is-done" : ""}`}
               role="button"
@@ -137,19 +155,17 @@ export default function AboutView({ navigateTo }) {
           <div className="about-grid">
             <div className="about-card p5-box" data-aos="fade">
               <p className="about-bio">
-                Saya <strong>Noval Joeliawan</strong>, seorang pelajar <em>SMK Krian 1 Sidoarjo</em> yang sedang
-                belajar web development. Saat ini saya fokus mempelajari HTML, CSS,
-                dan JavaScript, serta mencoba membuat proyek-proyek sederhana untuk
-                meningkatkan kemampuan. Saya suka bereksperimen dengan desain website
-                dan antarmuka yang menarik, serta selalu ingin belajar hal baru di
-                dunia teknologi. Tujuan saya adalah menjadi developer yang kreatif dan
-                bisa membuat website yang bermanfaat bagi banyak orang.
+                Saya <strong>M.ARSYIL AFIF M.</strong>, seorang pelajar <em>SMK Krian 1 Sidoarjo</em> 
+                 a technology enthusiast and student at SMK Krian 1 Sidoarjo, 
+                 specializing in Mobile Robotics, Software & Web Development, and Cloud Computing. Focused on bridging hardware 
+                 automation with scalable software architecture, I am committed to engineering efficient, reliable,
+                  and impactful digital solutions.
               </p>
             </div>
 
             <div className="about-highlights-col" data-aos="fade-left">
               <div className="highlight-item p5-box" onMouseEnter={playHover}>
-                <div className="highlight-icon">🎓</div>
+                <div className="highlight-icon"></div>
                 <div className="highlight-info">
                   <span className="highlight-label">INSTITUSI</span>
                   <span className="highlight-val">SMK Krian 1 Sidoarjo</span>
@@ -157,18 +173,18 @@ export default function AboutView({ navigateTo }) {
               </div>
 
               <div className="highlight-item p5-box" onMouseEnter={playHover}>
-                <div className="highlight-icon">💻</div>
+                <div className="highlight-icon"></div>
                 <div className="highlight-info">
                   <span className="highlight-label">CORE STACK</span>
-                  <span className="highlight-val">HTML • CSS • JavaScript</span>
+                  <span className="highlight-val">MOBILE ROBOTICS • WEBSITE DEVELOPMENT • CLOUD COMPUTING</span>
                 </div>
               </div>
 
               <div className="highlight-item p5-box" onMouseEnter={playHover}>
-                <div className="highlight-icon">🎯</div>
+                <div className="highlight-icon"></div>
                 <div className="highlight-info">
                   <span className="highlight-label">MAIN FOCUS</span>
-                  <span className="highlight-val">Creative Web Development</span>
+                  <span className="highlight-val">Creative Web Development & ROBOTIC EMBEDDING</span>
                 </div>
               </div>
             </div>

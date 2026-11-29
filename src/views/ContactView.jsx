@@ -7,7 +7,7 @@ export default function ContactView({ navigateTo }) {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const email = "novaljoeliawan@gmail.com";
+  const email = "mozartvincode01@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email).then(() => {
@@ -23,7 +23,7 @@ export default function ContactView({ navigateTo }) {
       <header className="p5-subpage-header">
         <div className="subpage-header-container">
           <div className="header-left">
-            <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+            <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
             <button
               type="button"
               className="p5-back-button"
@@ -36,7 +36,7 @@ export default function ContactView({ navigateTo }) {
               <kbd className="esc-badge">[ESC] BACK</kbd>
             </button>
           </div>
-          <div className="tag tag-role">NOVAL <span>·</span> WEB DEVELOPER</div>
+          <div className="tag tag-role">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
         </div>
       </header>
 
@@ -85,7 +85,7 @@ export default function ContactView({ navigateTo }) {
               </button>
 
               <a
-                href="https://www.instagram.com/novaljoeliawan_?igsh=MXJsOWF0Z3MzZGQ5Nw=="
+                href="https://www.instagram.com/arzyuanx"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p5-icon-button"
@@ -103,7 +103,7 @@ export default function ContactView({ navigateTo }) {
               </a>
 
               <a
-                href="https://www.tiktok.com/@joeliawan_"
+                href="https://www.tiktok.com/@clev0next_"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p5-icon-button"
@@ -121,7 +121,7 @@ export default function ContactView({ navigateTo }) {
               </a>
 
               <a
-                href="https://github.com/Noval-Joeliawan"
+                href="https://github.com/CLEVONEXT"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p5-icon-button"
@@ -136,6 +136,24 @@ export default function ContactView({ navigateTo }) {
                   decoding="async"
                 />
                 <span className="icon-caption">GITHUB</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/moharsyilafifmadani"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p5-icon-button"
+                title="LinkedIn"
+                onClick={playConfirm}
+                onMouseEnter={playHover}
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg"
+                  alt="LinkedIn"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="icon-caption">LINKEDIN</span>
               </a>
             </div>
           </div>

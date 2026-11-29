@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import RansomText from "../components/RansomText";
 import { useSound } from "../context/SoundContext";
+import { usePortfolio } from "../context/PortfolioContext";
 
 const MENU_ITEMS = [
   { label: "PROJECTS", view: "projects" },
@@ -18,6 +19,7 @@ function pad(n) {
 
 export default function HomeView({ navigateTo }) {
   const { playHover, playConfirm, isMuted, toggleMute } = useSound();
+  const { profile } = usePortfolio();
   const [activeIndex, setActiveIndex] = useState(0);
   const [clockTime, setClockTime] = useState("--:--");
 
@@ -68,13 +70,13 @@ export default function HomeView({ navigateTo }) {
         <div className="left-bg" aria-hidden="true"></div>
         <div className="halftone" aria-hidden="true"></div>
 
-        <div className="tag tag-top-left">PORTFOLIO <span>//</span> NOVAL</div>
+        <div className="tag tag-top-left">PORTFOLIO <span>//</span> ARSYIL</div>
 
         <div className="left-inner">
           <p className="eyebrow">TAKE A LOOK AT MY WORK</p>
 
-          <h1 className="name" aria-label="Noval Joeliawan">
-            <RansomText text="NOVAL JOELIAWAN" className="ransom" seed={101} />
+          <h1 className="name" aria-label="M.Arsyil Afif M.">
+            <RansomText text="M.Arsyil Afif M." className="ransom" seed={101} />
           </h1>
 
           <p className="desc">
@@ -123,6 +125,19 @@ export default function HomeView({ navigateTo }) {
           >
             <kbd>M</kbd> SFX: <b className="sfx-state">{isMuted ? "OFF" : "ON"}</b>
           </button>
+
+          <button
+            type="button"
+            className="admin-entry-btn"
+            onClick={() => {
+              playConfirm();
+              navigateTo("admin");
+            }}
+            onMouseEnter={playHover}
+            title="Masuk panel admin"
+          >
+            <kbd>★</kbd> ADMIN
+          </button>
         </div>
       </section>
 
@@ -133,14 +148,15 @@ export default function HomeView({ navigateTo }) {
           <div className="shards" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}assetporto/shards.svg")` }}></div>
         </div>
 
-        <div className="tag tag-top-right">NOVAL <span>·</span> WEB DEVELOPER</div>
+        <div className="tag tag-top-right">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
 
         <img
           className="portrait"
-          src={`${import.meta.env.BASE_URL}assetporto/noval-cutout.webp`}
-          alt="Noval Joeliawan"
-          width="913"
-          height="950"
+          src={profile.cutoutSm || profile.cutout}
+          srcSet={`${profile.cutoutSm || profile.cutout} 1x, ${profile.cutout} 2x`}
+          alt="M.Arsyil Afif M."
+          width="660"
+          height="1268"
         />
 
         <div className="tag tag-school">SMK KRIAN 1 SIDOARJO</div>

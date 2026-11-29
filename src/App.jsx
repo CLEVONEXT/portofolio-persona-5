@@ -1,24 +1,31 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import AOS from "aos";
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
+import { initReveal, refreshReveal } from "./lib/reveal";
 
 import { SoundProvider, useSound } from "./context/SoundContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import { PortfolioProvider } from "./context/PortfolioContext";
 import BgFxCursor from "./components/BgFxCursor";
 import MusicWidget from "./components/MusicWidget";
 import BottomHUD from "./components/BottomHUD";
 import ImageModal from "./components/ImageModal";
 
+// Home dimuat langsung (halaman pertama). Sisanya di-split agar bundle awal ringan.
 import HomeView from "./views/HomeView";
-import ProjectsView from "./views/ProjectsView";
-import SkillsView from "./views/SkillsView";
-import AboutView from "./views/AboutView";
-import CertificatesView from "./views/CertificatesView";
-import TimelineView from "./views/TimelineView";
-import GalleryView from "./views/GalleryView";
-import ContactView from "./views/ContactView";
+
+const ProjectsView = lazy(() => import("./views/ProjectsView"));
+const SkillsView = lazy(() => import("./views/SkillsView"));
+const AboutView = lazy(() => import("./views/AboutView"));
+const CertificatesView = lazy(() => import("./views/CertificatesView"));
+const TimelineView = lazy(() => import("./views/TimelineView"));
+const GalleryView = lazy(() => import("./views/GalleryView"));
+const ContactView = lazy(() => import("./views/ContactView"));
+const AdminLoginView = lazy(() => import("./views/AdminLoginView"));
+const AdminDashboardView = lazy(() => import("./views/AdminDashboardView"));
 
 import "./home.css";
 import "./style.css";
 import "./music.css";
+import "./admin.css";
 
 const VALID_VIEWS = [
   "home",
@@ -29,6 +36,7 @@ const VALID_VIEWS = [
   "timeline",
   "gallery",
   "contact",
+  "admin",
 ];
 
 function getInitialView() {
@@ -42,6 +50,7 @@ function getInitialView() {
 
 function MainApp() {
   const { playConfirm, playBack } = useSound();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [activeView, setActiveView] = useState(getInitialView);
   const [galleryTab, setGalleryTab] = useState("semua");
   const [modalImage, setModalImage] = useState(null);
@@ -52,24 +61,20 @@ function MainApp() {
   const overlayRef = useRef(null);
   const isTransitioningRef = useRef(false);
 
-  // Initialize AOS once
+  // Inisialisasi animasi reveal ringan (pengganti AOS)
   useEffect(() => {
-    AOS.init({
-      duration: 750,
-      once: true,
-      easing: "ease-out-cubic",
-    });
+    initReveal();
   }, []);
 
-  // Safely refresh AOS after DOM updates on view change
+  // Refresh setelah DOM berubah saat pindah halaman
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
-        AOS.refresh();
+        refreshReveal();
       } catch (err) {
-        console.warn("AOS refresh error:", err);
+        console.warn("reveal refresh error:", err);
       }
-    }, 120);
+    }, 60);
     return () => clearTimeout(timer);
   }, [activeView]);
 
@@ -247,23 +252,38 @@ function MainApp() {
         )}
 
         {activeView === "home" && <HomeView navigateTo={navigateTo} />}
-        {activeView === "projects" && (
-          <ProjectsView navigateTo={navigateTo} onOpenModal={setModalImage} />
-        )}
-        {activeView === "skills" && <SkillsView navigateTo={navigateTo} />}
-        {activeView === "about" && <AboutView navigateTo={navigateTo} />}
-        {activeView === "certificates" && (
-          <CertificatesView navigateTo={navigateTo} onOpenModal={setModalImage} />
-        )}
-        {activeView === "timeline" && <TimelineView navigateTo={navigateTo} />}
-        {activeView === "gallery" && (
-          <GalleryView
-            navigateTo={navigateTo}
-            initialTab={galleryTab}
-            onOpenModal={setModalImage}
-          />
-        )}
-        {activeView === "contact" && <ContactView navigateTo={navigateTo} />}
+
+        <Suspense fallback={<div className="admin-loading-screen">LOADING…</div>}>
+          {activeView === "projects" && (
+            <ProjectsView navigateTo={navigateTo} onOpenModal={setModalImage} />
+          )}
+          {activeView === "skills" && <SkillsView navigateTo={navigateTo} />}
+          {activeView === "about" && <AboutView navigateTo={navigateTo} />}
+          {activeView === "certificates" && (
+            <CertificatesView navigateTo={navigateTo} onOpenModal={setModalImage} />
+          )}
+          {activeView === "timeline" && <TimelineView navigateTo={navigateTo} />}
+          {activeView === "gallery" && (
+            <GalleryView
+              navigateTo={navigateTo}
+              initialTab={galleryTab}
+              onOpenModal={setModalImage}
+            />
+          )}
+          {activeView === "contact" && <ContactView navigateTo={navigateTo} />}
+
+          {activeView === "admin" &&
+            (authLoading ? (
+              <div className="admin-loading-screen">MEMERIKSA OTORISASI…</div>
+            ) : isAuthenticated ? (
+              <AdminDashboardView navigateTo={navigateTo} />
+            ) : (
+              <AdminLoginView
+                navigateTo={navigateTo}
+                onSuccess={() => setActiveView("admin")}
+              />
+            ))}
+        </Suspense>
 
         {activeView !== "home" && <BottomHUD isHome={activeView === "home"} />}
       </div>
@@ -364,7 +384,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SoundProvider>
-        <MainApp />
+        <AuthProvider>
+          <PortfolioProvider>
+            <MainApp />
+          </PortfolioProvider>
+        </AuthProvider>
       </SoundProvider>
     </ErrorBoundary>
   );

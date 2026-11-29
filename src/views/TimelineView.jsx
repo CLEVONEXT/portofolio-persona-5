@@ -1,10 +1,11 @@
 import React from "react";
 import RansomText from "../components/RansomText";
-import { TIMELINE_EVENTS } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useSound } from "../context/SoundContext";
 
 export default function TimelineView({ navigateTo }) {
   const { playHover } = useSound();
+  const { timeline: TIMELINE_EVENTS } = usePortfolio();
 
   return (
     <div className="subpage-view-container">
@@ -12,7 +13,7 @@ export default function TimelineView({ navigateTo }) {
       <header className="p5-subpage-header">
         <div className="subpage-header-container">
           <div className="header-left">
-            <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+            <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
             <button
               type="button"
               className="p5-back-button"
@@ -25,7 +26,7 @@ export default function TimelineView({ navigateTo }) {
               <kbd className="esc-badge">[ESC] BACK</kbd>
             </button>
           </div>
-          <div className="tag tag-role">NOVAL <span>·</span> WEB DEVELOPER</div>
+          <div className="tag tag-role">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
         </div>
       </header>
 

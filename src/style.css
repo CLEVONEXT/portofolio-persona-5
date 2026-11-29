@@ -111,6 +111,7 @@ body.subpage-body {
   background-repeat: no-repeat;
   opacity: 0.42;
   clip-path: polygon(160px 0, 100% 0, 100% 100%, 0 100%);
+  filter: var(--shards-filter, none);
 }
 
 .p5-app-root.is-subpage .p5-subpage-header,
@@ -1900,10 +1901,14 @@ html.p5-has-cursor * {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: 100%;
+  /* sedikit lebih kecil dari tinggi wadah agar seluruh badan (kepala s/d kaki)
+     tetap masuk ke dalam bingkai merah yang pendek */
+  height: 84%;
   width: auto;
   max-width: none;
-  transform: translateX(-50%);
+  /* bingkai miring -6deg sehingga bagian atas bergeser ke kanan,
+     jadi foto digeser sedikit ke kiri agar subjek duduk di tengah bingkai */
+  transform: translateX(calc(-50% - 16px));
   filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #0b090a) drop-shadow(-3px 0 0 #0b090a);
 }
 .jrpg-name {

@@ -25,7 +25,7 @@
 html,
 body {
   height: 100%;
-  background-color: #0b0b0d;
+  background-color: var(--black);
   color: var(--white);
 }
 
@@ -33,7 +33,7 @@ body {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #0b0b0d;
+  background: var(--black);
   color: var(--white);
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
@@ -275,11 +275,43 @@ a {
   position: absolute;
   left: clamp(24px, 6vw, 96px);
   bottom: 22px;
+  right: calc(var(--cut) + 12px); /* jangan meluber melewati potongan panel */
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
   font-family: "Bebas Neue", sans-serif;
   letter-spacing: 0.1em;
   font-size: 15px;
+  line-height: 1.2;
+}
+
+/* tombol masuk panel admin */
+.admin-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.admin-entry-btn kbd {
+  background: var(--black) !important;
+  color: var(--white) !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4) !important;
+}
+.admin-entry-btn:hover kbd,
+.admin-entry-btn:focus-visible kbd {
+  background: var(--white) !important;
+  color: var(--red) !important;
+}
+.admin-entry-btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
 }
 .stage .hints kbd {
   display: inline-block;
@@ -320,7 +352,8 @@ a {
 
 .portrait {
   position: absolute;
-  right: 4%;
+  /* foto cutout ramping; digeser ke kiri agar badan tidak menempel tepi kanan */
+  right: 24%;
   bottom: -16px;
   height: min(calc(94% + 16px), 118vw);
   width: auto;
@@ -388,6 +421,8 @@ a {
   transform: translate3d(calc(var(--mx, 0) * -38px), calc(var(--my, 0) * -28px), 0)
     rotateY(calc(var(--mx, 0) * -3deg)) rotateX(calc(var(--my, 0) * 2.4deg)) rotate(calc(var(--mx, 0) * 1.2deg)) scale(1.08);
   will-change: transform;
+  /* SVG-nya berwarna merah tertanam; filter ini mengikutkan warna ke tema aktif */
+  filter: var(--shards-filter, none);
 }
 
 /* ---------- animasi masuk ---------- */

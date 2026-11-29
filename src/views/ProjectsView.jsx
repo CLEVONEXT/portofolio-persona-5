@@ -1,10 +1,11 @@
 import React from "react";
 import RansomText from "../components/RansomText";
-import { PROJECTS } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useSound } from "../context/SoundContext";
 
 export default function ProjectsView({ navigateTo, onOpenModal }) {
   const { playHover, playConfirm } = useSound();
+  const { projects: PROJECTS } = usePortfolio();
 
   return (
     <div className="subpage-view-container">
@@ -12,7 +13,7 @@ export default function ProjectsView({ navigateTo, onOpenModal }) {
       <header className="p5-subpage-header">
         <div className="subpage-header-container">
           <div className="header-left">
-            <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+            <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
             <button
               type="button"
               className="p5-back-button"
@@ -25,7 +26,7 @@ export default function ProjectsView({ navigateTo, onOpenModal }) {
               <kbd className="esc-badge">[ESC] BACK</kbd>
             </button>
           </div>
-          <div className="tag tag-role">NOVAL <span>·</span> WEB DEVELOPER</div>
+          <div className="tag tag-role">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
         </div>
       </header>
 

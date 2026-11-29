@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { PLAYLIST } from "../data/portfolioData";
+import { PLAYLIST as LOCAL_PLAYLIST } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useSound } from "../context/SoundContext";
 
 const KEY = "p5_music";
@@ -192,6 +193,8 @@ function fmt(s) {
 
 export default function MusicPlayer() {
   const { playHover, playBack } = useSound();
+  const { music } = usePortfolio();
+  const PLAYLIST = music && music.length ? music : LOCAL_PLAYLIST;
 
   const [isOpen, setIsOpen] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
@@ -214,6 +217,11 @@ export default function MusicPlayer() {
   const n = PLAYLIST.length;
   const wrap = (i) => (i + n) % n;
 
+  // Playlist bisa berubah (dimuat dari database); jaga index tetap valid
+  useEffect(() => {
+    if (trackIndex > n - 1) setTrackIndex(0);
+  }, [n, trackIndex]);
+
   // Initialize media element and restore state
   useEffect(() => {
     let saved = {};
@@ -228,7 +236,9 @@ export default function MusicPlayer() {
     setIsMuted(initialMuted);
 
     const media = new Audio();
-    media.preload = "metadata"; // Explicit metadata preload to avoid ~32.5MB download
+    // "none" = jangan unduh audio sama sekali sampai pengguna menekan play.
+    // Sebelumnya "metadata" membuat browser mengunduh ~4 MB saat halaman dibuka.
+    media.preload = "none";
     media.volume = VOLUME;
     media.muted = initialMuted;
     mediaRef.current = media;
@@ -294,8 +304,9 @@ export default function MusicPlayer() {
     media.addEventListener("ended", onEnded);
     media.addEventListener("error", onError);
 
-    // Initial load
-    commitLoad(initialIndex, saved.t || 0, false);
+    // Jangan memuat audio saat halaman dibuka — hemat ~4 MB.
+    // Audio baru diunduh ketika pengguna menekan play atau memilih lagu.
+    mediaRef.needsLoad = true;
 
     // First gesture unmute listener
     const unlockEvents = ["pointerdown", "keydown", "touchstart", "click"];
@@ -342,6 +353,13 @@ export default function MusicPlayer() {
 
   // Play / Pause toggle
   const togglePlay = () => {
+    const media = mediaRef.current;
+    // Audio belum pernah dimuat (mode hemat bandwidth): muat sekarang, lalu putar.
+    if (media && !media.src) {
+      commitLoad(trackIndex, 0, true);
+      return;
+    }
+
     if (loadDebounceTimerRef.current) {
       clearTimeout(loadDebounceTimerRef.current);
       loadDebounceTimerRef.current = null;

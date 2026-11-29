@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSound } from "../context/SoundContext";
 
-export default function SubpageHeader({ role = "NOVAL · WEB DEVELOPER" }) {
+export default function SubpageHeader({ role = "ARSYIL · SOFTWARE ENGINEERING" }) {
   const navigate = useNavigate();
   const { playBack } = useSound();
 
@@ -25,7 +25,7 @@ export default function SubpageHeader({ role = "NOVAL · WEB DEVELOPER" }) {
     <header className="p5-subpage-header">
       <div className="subpage-header-container">
         <div className="header-left">
-          <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+          <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
           <Link
             to="/"
             className="p5-back-button"

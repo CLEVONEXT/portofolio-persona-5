@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import RansomText from "../components/RansomText";
-import { PROJECTS, CERTIFICATES } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import { useSound } from "../context/SoundContext";
 
 export default function GalleryView({ navigateTo, initialTab = "semua", onOpenModal }) {
   const { playHover, playConfirm } = useSound();
+  const { certificates: CERTIFICATES, projects: PROJECTS, gallery: GALLERY } = usePortfolio();
   const [activeTab, setActiveTab] = useState(initialTab || "semua");
 
   useEffect(() => {
@@ -18,7 +19,7 @@ export default function GalleryView({ navigateTo, initialTab = "semua", onOpenMo
     setActiveTab(cat);
   };
 
-  const allItems = [...CERTIFICATES, ...PROJECTS];
+  const allItems = [...CERTIFICATES, ...PROJECTS, ...GALLERY];
   const filteredItems =
     activeTab === "semua"
       ? allItems
@@ -30,7 +31,7 @@ export default function GalleryView({ navigateTo, initialTab = "semua", onOpenMo
       <header className="p5-subpage-header">
         <div className="subpage-header-container">
           <div className="header-left">
-            <div className="tag tag-brand">PORTFOLIO <span>//</span> NOVAL</div>
+            <div className="tag tag-brand">PORTFOLIO <span>//</span> ARSYIL</div>
             <button
               type="button"
               className="p5-back-button"
@@ -43,7 +44,7 @@ export default function GalleryView({ navigateTo, initialTab = "semua", onOpenMo
               <kbd className="esc-badge">[ESC] BACK</kbd>
             </button>
           </div>
-          <div className="tag tag-role">NOVAL <span>·</span> WEB DEVELOPER</div>
+          <div className="tag tag-role">ARSYIL <span>·</span> SOFTWARE ENGINEERING</div>
         </div>
       </header>
 
