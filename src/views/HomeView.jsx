@@ -73,16 +73,16 @@ export default function HomeView({ navigateTo }) {
         <div className="tag tag-top-left">PORTFOLIO <span>//</span> ARSYIL</div>
 
         <div className="left-inner">
-          <p className="eyebrow">TAKE A LOOK AT MY WORK</p>
+          <p className="eyebrow">TAKE A LOOK AT MY PORTOFOLIO</p>
 
           <h1 className="name" aria-label="M.Arsyil Afif M.">
             <RansomText text="M.Arsyil Afif M." className="ransom" seed={101} />
           </h1>
 
           <p className="desc">
-            Pelajar SMK Krian 1 Sidoarjo yang sedang membangun kemampuan di dunia web
-            development, satu proyek kecil setiap minggu, menggunakan HTML, CSS, dan
-            JavaScript.
+           A student at SMK Krian 1 Sidoarjo with technical expertise in Mobile Robotics,
+            web development, and cloud computing, committed to delivering precise
+            and functional engineering works.
           </p>
 
           <nav aria-label="Menu utama">
