@@ -345,7 +345,7 @@ body.subpage-body::after {
   gap: 14px;
   margin-bottom: 26px;
 }
-/* badge informasi: blok miring hitam-putih seperti "PORTFOLIO // NOVAL" */
+/* badge informasi: blok miring hitam-putih seperti "PORTFOLIO // ARSYIL" */
 .section-tag-badge {
   padding: 7px 18px;
   background: var(--black);
@@ -358,7 +358,7 @@ body.subpage-body::after {
   transform: skewX(-12deg) !important; /* AOS (gallery) menimpa transform */
   box-shadow: 4px 4px 0 var(--ink-shadow);
 }
-/* pita bawah judul: blok putih-hitam seperti "NOVAL · WEB DEVELOPER" */
+/* pita bawah judul: blok putih-hitam seperti "ARSYIL · WEB DEVELOPER" */
 .section-tape {
   margin-left: 6px;
   padding: 7px 20px;
@@ -843,7 +843,7 @@ body.subpage-body::after {
   box-shadow: 8px 8px 0 var(--ink-shadow);
 }
 .about-card::before {
-  content: "BIO // NOVAL";
+  content: "BIO // ARSYIL";
   position: absolute;
   top: -17px;
   left: 24px;

@@ -1,5 +1,5 @@
 /**
- * Noval Joeliawan Portfolio — Persona 5 Data Store
+ * ARSYIL Portfolio — Persona 5 Data Store
  */
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
