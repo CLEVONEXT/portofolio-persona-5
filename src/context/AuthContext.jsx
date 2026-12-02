@@ -39,7 +39,13 @@ export function AuthProvider({ children }) {
 
   const signIn = useCallback(async (email, password) => {
     if (!supabase) {
-      return { error: { message: "Database belum dikonfigurasi. Isi .env.local dulu." } };
+      return {
+        error: {
+          message: import.meta.env.PROD
+            ? "Database belum dikonfigurasi. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di pengaturan Environment Variables Vercel, lalu redeploy."
+            : "Database belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local.",
+        },
+      };
     }
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return { error };

@@ -104,7 +104,9 @@ export default function GalleryView({ navigateTo, initialTab = "semua", onOpenMo
             data-aos="zoom-in"
             data-aos-duration="800"
           >
-            {filteredItems.map((item) => (
+            {filteredItems.length === 0 ? (
+              <p className="section-subtitle">Belum ada item untuk ditampilkan.</p>
+            ) : filteredItems.map((item) => (
               <div
                 key={item.id}
                 className={`${item.category === "sertifikat" ? "cert-card" : "project-card"} p5-box`}

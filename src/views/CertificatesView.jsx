@@ -46,7 +46,9 @@ export default function CertificatesView({ navigateTo, onOpenModal }) {
           </p>
 
           <div id="sertifikat-list" className="p5-cards-grid">
-            {CERTIFICATES.map((item) => (
+            {CERTIFICATES.length === 0 ? (
+              <p className="section-subtitle">Belum ada sertifikat yang ditampilkan.</p>
+            ) : CERTIFICATES.map((item) => (
               <div
                 key={item.id}
                 className="cert-card p5-box"

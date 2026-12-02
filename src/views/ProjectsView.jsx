@@ -45,7 +45,9 @@ export default function ProjectsView({ navigateTo, onOpenModal }) {
           </p>
 
           <div id="proyek-list" className="p5-cards-grid">
-            {PROJECTS.map((item) => (
+            {PROJECTS.length === 0 ? (
+              <p className="section-subtitle">Belum ada proyek yang ditampilkan.</p>
+            ) : PROJECTS.map((item) => (
               <div
                 key={item.id}
                 className="project-card p5-box"

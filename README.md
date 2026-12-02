@@ -47,6 +47,13 @@ VITE_SUPABASE_ANON_KEY=xxxx
 
 4. Restart dev server
 
+### Menghapus proyek dan sertifikat lama
+
+Data lokal proyek dan sertifikat sudah dikosongkan. Untuk menghapus juga semua
+baris yang sudah tersimpan di Supabase, jalankan `supabase/06-clear-projects-certificates.sql`
+satu kali melalui SQL Editor Supabase. Tindakan ini menghapus seluruh proyek
+dan sertifikat di database secara permanen.
+
 ## Admin
 
 Klik **★ ADMIN** di halaman awal → login dengan email & password Supabase.
@@ -79,10 +86,11 @@ variable di hosting (Vercel / GitHub Actions), lalu redeploy.
 
 1. Import repo `CLEVONEXT/portofolio-persona-5`
 2. Framework: **Vite** (otomatis terdeteksi)
-3. Settings → Environment Variables:
+3. Sebelum deploy, buka **Settings → Environment Variables**:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
-4. Deploy
+   - Pilih target **Production** (tambahkan **Preview** juga jika ingin menguji preview deployment).
+4. Simpan variabel, lalu deploy atau redeploy agar nilainya tersedia saat proses build.
 
 `vercel.json` sudah berisi rewrite SPA agar refresh di `/projects` tidak 404.
 

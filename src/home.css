@@ -470,10 +470,15 @@ a {
   }
   html,
   body {
+    height: auto;
+    min-height: 100%;
     overflow-x: hidden;
   }
   body {
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
   }
   html {
     height: auto;
@@ -534,6 +539,15 @@ a {
 
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
   .portrait { animation: none; }
+}
+
+@media (max-width: 860px) and (hover: none), (max-width: 860px) and (pointer: coarse) {
+  .left-bg,
+  .halftone,
+  .shards {
+    transform: none;
+    will-change: auto;
+  }
 }
 
 /* ==========================================================================

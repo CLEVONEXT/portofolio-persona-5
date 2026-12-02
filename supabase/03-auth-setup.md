@@ -84,10 +84,13 @@ Restart dev server (`npm run dev`) setelah mengubah `.env.local`.
 
 ## 6. Untuk deploy (Vercel / GitHub Pages)
 
-Tambahkan Environment Variables yang sama di dashboard hosting:
+Vite memasukkan nilai environment variable ke aplikasi pada saat proses build.
+Karena itu, setelah menambahkan atau mengubah variabel, jalankan deploy ulang.
 
-- **Vercel**: Project → Settings → Environment Variables → tambah `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` → **Redeploy**
+- **Vercel**: Project → Settings → Environment Variables → tambah `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY`. Pilih target **Production** (dan **Preview** jika diperlukan), simpan, lalu **Redeploy**.
 - **GitHub Pages**: Repo → Settings → Secrets and variables → Actions → tambah kedua variabel → sesuaikan `.github/workflows/deploy.yml`
+
+`.env.local` hanya untuk menjalankan aplikasi di komputer lokal; file tersebut tidak otomatis tersedia di Vercel.
 
 ---
 

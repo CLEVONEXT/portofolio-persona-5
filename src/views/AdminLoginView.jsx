@@ -19,7 +19,11 @@ export default function AdminLoginView({ navigateTo, onSuccess }) {
     setError("");
 
     if (!configured) {
-      setError("Database belum dikonfigurasi. Isi VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY di .env.local.");
+      setError(
+        import.meta.env.PROD
+          ? "Database belum dikonfigurasi. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di pengaturan Environment Variables Vercel, lalu redeploy."
+          : "Database belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local."
+      );
       return;
     }
     if (!email.trim() || !password) {
@@ -85,9 +89,21 @@ export default function AdminLoginView({ navigateTo, onSuccess }) {
               <div className="admin-alert">
                 <strong>Database belum terhubung.</strong>
                 <span>
-                  Isi <code>VITE_SUPABASE_URL</code> dan{" "}
-                  <code>VITE_SUPABASE_ANON_KEY</code> di file <code>.env.local</code>,
-                  lalu jalankan ulang server. Panduan ada di{" "}
+                  {import.meta.env.PROD ? (
+                    <>
+                      Tambahkan <code>VITE_SUPABASE_URL</code> dan{" "}
+                      <code>VITE_SUPABASE_ANON_KEY</code> di{" "}
+                      <code>Vercel → Project → Settings → Environment Variables</code>
+                      {" "}dengan target <code>Production</code>, lalu redeploy.
+                    </>
+                  ) : (
+                    <>
+                      Isi <code>VITE_SUPABASE_URL</code> dan{" "}
+                      <code>VITE_SUPABASE_ANON_KEY</code> di file{" "}
+                      <code>.env.local</code>, lalu jalankan ulang server.
+                    </>
+                  )}{" "}
+                  Panduan ada di{" "}
                   <code>supabase/03-auth-setup.md</code>.
                 </span>
               </div>
